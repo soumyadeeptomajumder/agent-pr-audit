@@ -1,0 +1,42 @@
+=== PER-AGENT STATISTICAL SIGNIFICANCE vs HUMAN ===
+
+--- Devin (n=31) vs Human (n=59) ---
+PR Includes Tests (Rate)     |  64.5% vs  52.5% | p=0.3711
+Needed 30d Bug-Fix (Rate)    |  48.4% vs  35.7% | p=0.2637
+Hours to Merge (Median)      |   7.15 vs   5.68 | p=0.6466 | d=+0.06 (negligible)
+Review Comments (Mean)       |   1.16 vs   1.86 | p=0.6002 | d=-0.06 (negligible)
+Maintainability Delta        |  -1.39 vs  -0.49 | p=0.2536 | d=-0.15 (small)
+Type-2 Clones (Mean)         |   0.00 vs   0.03 | p=0.3104 | d=-0.03 (negligible)
+
+--- OpenAI_Codex (n=19) vs Human (n=59) ---
+PR Includes Tests (Rate)     |  26.3% vs  52.5% | p=0.0643
+Needed 30d Bug-Fix (Rate)    |  42.1% vs  35.7% | p=0.7843
+Hours to Merge (Median)      |   0.24 vs   5.68 | p=0.0001 * | d=-0.61 (large)
+Review Comments (Mean)       |   0.26 vs   1.86 | p=0.0107 * | d=-0.33 (medium)
+Maintainability Delta        |  -0.46 vs  -0.49 | p=0.3437 | d=-0.15 (negligible)
+Type-2 Clones (Mean)         |   0.26 vs   0.03 | p=0.0515 | d=+0.13 (negligible)
+
+--- Copilot (n=8) vs Human (n=59) ---
+PR Includes Tests (Rate)     |  50.0% vs  52.5% | p=1.0000
+Needed 30d Bug-Fix (Rate)    |  42.9% vs  35.7% | p=0.6991
+Hours to Merge (Median)      |   1.81 vs   5.68 | p=0.1700 | d=-0.31 (small)
+Review Comments (Mean)       |   4.75 vs   1.86 | p=0.6999 | d=+0.08 (negligible)
+Maintainability Delta        |  -0.32 vs  -0.49 | p=0.7774 | d=-0.06 (negligible)
+Type-2 Clones (Mean)         |   0.00 vs   0.03 | p=0.6228 | d=-0.03 (negligible)
+
+=== TOP QUALITATIVE CASE STUDIES TO INSPECT ON GITHUB ===
+
+1. Rubber-Stamped OpenAI_Codex PRs (0 comments, later needed bug-fix):
+   - https://github.com/Significant-Gravitas/AutoGPT/pull/10064 | merged in 0.3 min | tests=0 | 30d_bugfixes=2
+   - https://github.com/featureform/enrichmcp/pull/79 | merged in 2.2 min | tests=1 | 30d_bugfixes=1
+   - https://github.com/featureform/enrichmcp/pull/127 | merged in 3.9 min | tests=1 | 30d_bugfixes=2
+
+2. Devin PRs with Sharpest Maintainability Drops (later needed bug-fix):
+   - https://github.com/crewAIInc/crewAI/pull/1899 | MI delta=-8.24 | tests=1 | 30d_bugfixes=2
+   - https://github.com/crewAIInc/crewAI/pull/2870 | MI delta=-2.04 | tests=1 | 30d_bugfixes=1
+   - https://github.com/crewAIInc/crewAI/pull/1937 | MI delta=-1.16 | tests=1 | 30d_bugfixes=3
+
+3. AI-Agent PRs Introducing Type-2 Function Clones:
+   - https://github.com/Significant-Gravitas/AutoGPT/pull/9968 | agent=OpenAI_Codex | clones=2 | prod_lines=61
+   - https://github.com/Significant-Gravitas/AutoGPT/pull/10095 | agent=OpenAI_Codex | clones=2 | prod_lines=4
+   - https://github.com/Significant-Gravitas/AutoGPT/pull/10340 | agent=Claude_Code | clones=1 | prod_lines=203
