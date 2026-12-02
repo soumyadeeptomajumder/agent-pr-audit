@@ -1,0 +1,144 @@
+=== OPTION 2: QUALITATIVE BUG-FIX DIFF AUDIT ===
+
+
+--- [OpenAI_Codex] stanfordnlp/dspy#8318 -> Fix Commit 4f154a7cac ---
+PR: https://github.com/stanfordnlp/dspy/pull/8318 (merged in 0.17h, comments=2, tests=0)
+Fix Commit: https://github.com/stanfordnlp/dspy/commit/4f154a7cac | "Fix the custom type extraction in dspy.BaseType (#8320)"
+Broken PR Line: if inspect.isclass(annotation) and issubclass(annotation, cls):
+
+File: dspy/adapters/types/base_type.py
+@@ -1,6 +1,5 @@
+ import json
+ import re
+-import inspect
+ from typing import Any, Union, get_args, get_origin
+ 
+ import json_repair
+@@ -42,18 +41,13 @@ def extract_custom_type_from_annotation(cls, annotation):
+         This is used to extract all custom types from the annotation of a field, while the annotation can
+         have arbitrary level of nesting. For example, we detect `Tool` is in `list[dict[str, Tool]]`.
+         """
+-        # Direct match. Some typing constructs (like `typing.Any`, `TypeAlias`,
+-        # or weird internals) may pass `isinstance(..., type)` but are not
+-        # valid classes for `issubclass`. We defensively guard against this by
+-        # using `inspect.isclass` and wrapping the call in a try/except block.
++        # Direct match. Nested type like `list[dict[str, Event]]` passes `isinstance(annotation, type)` in python 3.10
++        # while fails in python 3.11. To accomodate users using python 3.10, we need to capture the error and ignore it.
+         try:
+-            if inspect.isclass(annotation) and issubclass(annotation, cls):
++            if isinstance(annotation, type) and issubclass(annotation, cls):
+                 return [annotation]
+         except TypeError:
+-            # `issubclass` can raise `TypeError` if the argument is not actually
+-            # a class (even if `inspect.isclass` thought otherwise). In these
+-            # cases we just ignore the annotation.
+-            return []
++            pass
+ 
+
+
+--- [Cursor] keephq/keep#5101 -> Fix Commit 499ab7a249 ---
+PR: https://github.com/keephq/keep/pull/5101 (merged in 0.23h, comments=0, tests=1)
+Fix Commit: https://github.com/keephq/keep/commit/499ab7a249 | "fix: incident enrichments (#5142)"
+Broken PR Line: event_payload["severity"] = AlertSeverity(event_payload["severity"].lower()).order
+
+File: keep/workflowmanager/workflowmanager.py
+@@ -27,11 +27,17 @@
+ class WorkflowManager:
+     # List of providers that are not allowed to be used in workflows in multi tenant mode.
+     PREMIUM_PROVIDERS = ["bash", "python", "llamacpp", "ollama"]
++    _lock = threading.Lock()
++    _instance: typing.Optional["WorkflowManager"] = None
+ 
+     @staticmethod
+     def get_instance() -> "WorkflowManager":
+-        if not hasattr(WorkflowManager, "_instance"):
+-            WorkflowManager._instance = WorkflowManager()
++        if not WorkflowManager._instance:
++            # We don't want to lock if the instance is already created
++            with WorkflowManager._lock:
++                # Another thread might have created the instance while we were waiting for the lock
++                if not WorkflowManager._instance:
++                    WorkflowManager._instance = WorkflowManager()
+         return WorkflowManager._instance
+ 
+     def __init__(self):
+@@ -67,6 +73,9 @@ def stop(self):
+         self.started = False
+         # Clear the scheduler reference
+         self.scheduler = None
++        # Clear the instance with lock protection to prevent race conditions with _get_instance method
++        with WorkflowManager._lock:
++            WorkflowManager._instance = None
+ 
+
+
+--- [OpenAI_Codex] featureform/enrichmcp#91 -> Fix Commit 19b1e8dd29 ---
+PR: https://github.com/featureform/enrichmcp/pull/91 (merged in 0.08h, comments=0, tests=0)
+Fix Commit: https://github.com/featureform/enrichmcp/commit/19b1e8dd29 | "Fix path in HTTP example (#92)"
+Broken PR Line: client = MCPClient(config={"mcpServers": {"hello": {"url": "http://localhost:8000"}}})
+
+File: examples/hello_world_http/client.py
+@@ -8,7 +8,7 @@
+ 
+ 
+ async def main() -> None:
+-    client = MCPClient(config={"mcpServers": {"hello": {"url": "http://localhost:8000"}}})
++    client = MCPClient(config={"mcpServers": {"hello": {"url": "http://localhost:8000/mcp"}}})
+     session = await client.create_session("hello")
+     result = await session.connector.call_tool("hello_http", {})
+     print(result.content[0].text)
+
+
+--- [Devin] marimo-team/marimo#3467 -> Fix Commit 34f46bc37e ---
+PR: https://github.com/marimo-team/marimo/pull/3467 (merged in 6.77h, comments=0, tests=1)
+Fix Commit: https://github.com/marimo-team/marimo/commit/34f46bc37e | "fix: handle timezone in samples (#3584)"
+Broken PR Line: values = self.data[column].head(SAMPLE_SIZE).to_list()
+
+File: marimo/_plugins/ui/_impl/tables/narwhals_table.py
+@@ -286,7 +286,13 @@ def get_column_names(self) -> list[str]:
+         return self.nw_schema.names()
+ 
+     def get_unique_column_values(self, column: str) -> list[str | int | float]:
+-        return self.data[column].unique().to_list()
++        try:
++            return self.data[column].unique().to_list()
++        except BaseException:
++            # Catch-all: some libraries like Polars have bugs and raise
++            # BaseExceptions, which shouldn't crash the kernel
++            # If an exception occurs, try converting to strings first
++            return self.data[column].cast(nw.String).unique().to_list()
+ 
+     def get_sample_values(self, column: str) -> list[str | int | float]:
+         # Sample 3 values from the column
+@@ -305,10 +311,23 @@ def to_primitive(value: Any) -> str | int | float:
+                     return value
+                 return str(value)
+ 
+-            values = self.data[column].head(SAMPLE_SIZE).to_list()
++            if self.data[column].dtype == nw.Datetime:
++                # Drop timezone info for datetime columns
++                # It's ok to drop timezone since these are just sample values
++                # and not used for any calculations
++                values = (
++                    self.data[column]
++                    .dt.replace_time_zone(None)
++                    .head(SAMPLE_SIZE)
+
+
+--- [Copilot] Azure/azure-sdk-for-python#41852 -> Fix Commit 6e86b7a282 ---
+PR: https://github.com/Azure/azure-sdk-for-python/pull/41852 (merged in 316.05h, comments=18, tests=1)
+Fix Commit: https://github.com/Azure/azure-sdk-for-python/commit/6e86b7a282 | "[evaluation] fix: Remove lazy imports from all (#42313)"
+Broken PR Line: "AIAgentConverter",
+
+File: sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/__init__.py
+@@ -137,9 +137,6 @@ def lazy_import():
+     "AzureOpenAITextSimilarityGrader",
+     "AzureOpenAIScoreModelGrader",
+     "AzureOpenAIPythonGrader",
+-    # Include lazy imports in __all__ so they appear as available
+-    "AIAgentConverter",
+-    "SKAgentConverter",
+ ]
+ 
+ __all__.extend([p for p in _patch_all if p not in __all__])

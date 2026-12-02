@@ -1,0 +1,70 @@
+=== CONFIRMED LINE-LEVEL BROKEN PRs FOR QUALITATIVE AUDIT (OPTION 2) ===
+
+Total strict line-level SZZ hits: 42 (21 Agent, 21 Human)
+
+--- TOP CONFIRMED AI-AGENT LINE-LEVEL BUGS ---
+[OpenAI_Codex] PR: https://github.com/featureform/enrichmcp/pull/79
+   Merge: 0.04h | Comments: 0 | Tests: 1 | MI Delta: -6.79
+   Bug-Fix Commit: https://github.com/featureform/enrichmcp/commit/c649f47489 -> "Fix warnings and update docs (#108)"
+   Modified/Deleted PR Line: email: str = Field(mutable=True, description="Email address")
+
+[OpenAI_Codex] PR: https://github.com/Skyvern-AI/skyvern/pull/2477
+   Merge: 0.04h | Comments: 0 | Tests: 0 | MI Delta: -0.35
+   Bug-Fix Commit: https://github.com/Skyvern-AI/skyvern/commit/73e366bbad -> "Fix Claude 4 model names to use specific versions instead of -latest suffix (#2531)"
+   Modified/Deleted PR Line: "anthropic/claude-opus-4-latest",
+
+[OpenAI_Codex] PR: https://github.com/featureform/enrichmcp/pull/127
+   Merge: 0.07h | Comments: 0 | Tests: 1 | MI Delta: 8.63
+   Bug-Fix Commit: https://github.com/featureform/enrichmcp/commit/81aaddf11c -> "Fix ask_llm context usage (#128)"
+   Modified/Deleted PR Line: session = self._request_context.session # type: ignore[attr-defined]
+
+[OpenAI_Codex] PR: https://github.com/featureform/enrichmcp/pull/91
+   Merge: 0.08h | Comments: 0 | Tests: 0 | MI Delta: -0.66
+   Bug-Fix Commit: https://github.com/featureform/enrichmcp/commit/19b1e8dd29 -> "Fix path in HTTP example (#92)"
+   Modified/Deleted PR Line: client = MCPClient(config={"mcpServers": {"hello": {"url": "http://localhost:8000"}}})
+
+[OpenAI_Codex] PR: https://github.com/featureform/enrichmcp/pull/57
+   Merge: 0.09h | Comments: 0 | Tests: 0 | MI Delta: 0.00
+   Bug-Fix Commit: https://github.com/featureform/enrichmcp/commit/d7fe37f82c -> "Fix gateway example (#59)"
+   Modified/Deleted PR Line: app.run(port=8000)
+
+[OpenAI_Codex] PR: https://github.com/stanfordnlp/dspy/pull/8318
+   Merge: 0.17h | Comments: 2 | Tests: 0 | MI Delta: -1.14
+   Bug-Fix Commit: https://github.com/stanfordnlp/dspy/commit/4f154a7cac -> "Fix the custom type extraction in dspy.BaseType (#8320)"
+   Modified/Deleted PR Line: if inspect.isclass(annotation) and issubclass(annotation, cls):
+
+[Cursor] PR: https://github.com/keephq/keep/pull/5101
+   Merge: 0.23h | Comments: 0 | Tests: 1 | MI Delta: -0.95
+   Bug-Fix Commit: https://github.com/keephq/keep/commit/499ab7a249 -> "fix: incident enrichments (#5142)"
+   Modified/Deleted PR Line: event_payload["severity"] = AlertSeverity(event_payload["severity"].lower()).order
+
+[OpenAI_Codex] PR: https://github.com/featureform/enrichmcp/pull/54
+   Merge: 0.24h | Comments: 0 | Tests: 1 | MI Delta: 7.01
+   Bug-Fix Commit: https://github.com/featureform/enrichmcp/commit/9dee54d5c5 -> "Fix annotation evaluation for SQLAlchemy auto (#97)"
+   Modified/Deleted PR Line: @app.resource(name=list_name, description=list_description)
+
+[OpenAI_Codex] PR: https://github.com/stanfordnlp/dspy/pull/8319
+   Merge: 2.96h | Comments: 0 | Tests: 0 | MI Delta: -0.45
+   Bug-Fix Commit: https://github.com/stanfordnlp/dspy/commit/b30c55cfbb -> "fix style (#8337)"
+   Modified/Deleted PR Line: get_program_with_highest_avg_score,
+
+[Devin] PR: https://github.com/marimo-team/marimo/pull/3467
+   Merge: 6.77h | Comments: 0 | Tests: 1 | MI Delta: -0.76
+   Bug-Fix Commit: https://github.com/marimo-team/marimo/commit/34f46bc37e -> "fix: handle timezone in samples (#3584)"
+   Modified/Deleted PR Line: values = self.data[column].head(SAMPLE_SIZE).to_list()
+
+--- SAMPLE CONFIRMED HUMAN LINE-LEVEL BUGS (FOR COMPARISON) ---
+[Human] PR: https://github.com/Skyvern-AI/skyvern/pull/2367
+   Merge: 0.00h | Comments: 0 | Tests: 0
+   Bug-Fix Commit: https://github.com/Skyvern-AI/skyvern/commit/2e068d88ac -> "fix run task v1 missing webhook (#2428)"
+   Modified/Deleted PR Line: x_api_key: Annotated[str | None, Header()] = None,
+
+[Human] PR: https://github.com/vlm-run/vlmrun-hub/pull/49
+   Merge: 0.03h | Comments: 0 | Tests: 0
+   Bug-Fix Commit: https://github.com/vlm-run/vlmrun-hub/commit/c4828143c2 -> "Minor assertion fix for `test_vlmrun` (#86)"
+   Modified/Deleted PR Line: __version__ = "0.1.9"
+
+[Human] PR: https://github.com/Skyvern-AI/skyvern/pull/1767
+   Merge: 0.16h | Comments: 4 | Tests: 0
+   Bug-Fix Commit: https://github.com/Skyvern-AI/skyvern/commit/0b8f64e8ab -> "get_total_unique_step_order_count_by_task_ids fix again (#1881)"
+   Modified/Deleted PR Line: .filter_by(organization_id=organization_id)
