@@ -1,0 +1,31 @@
+=== PHASE 3.5: WITHIN-REPOSITORY CONFOUNDING & PATCH-SIZE CHECK ===
+
+--- OpenAI_Codex (n=68) vs SAME-REPO Humans (n=75) across 10 shared repos ---
+Top repos for OpenAI_Codex: {'featureform/enrichmcp': 15, 'julep-ai/julep': 10, 'Significant-Gravitas/AutoGPT': 8}
+  PR Includes Tests (Rate)   |  35.3% vs  50.7% | p=0.0908
+  30d SZZ Exact Bug-Fix      |  16.4% vs   9.9% | p=0.3152
+  Hours to Merge (Median)    |   0.82 vs   2.22 | p=0.1037 | d=-0.16 (small)
+  Review Comments (Mean)     |   0.87 vs   1.60 | p=0.3628 | d=-0.07 (negligible)
+  Prod Lines Added (Median)  |  16.50 vs  47.00 | p=0.0549 | d=-0.19 (small)
+  Maintainability Delta      |  -0.55 vs  -0.83 | p=0.3630 | d=+0.09 (negligible)
+  Repo-level consistency (repos with >=2 PRs each, k=9): faster=6/9, fewer_comments=6/9, fewer_tests=5/9
+
+--- Devin (n=66) vs SAME-REPO Humans (n=68) across 6 shared repos ---
+Top repos for Devin: {'crewAIInc/crewAI': 32, 'marimo-team/marimo': 16, 'airbytehq/airbyte': 6}
+  PR Includes Tests (Rate)   |  68.2% vs  55.9% | p=0.1581
+  30d SZZ Exact Bug-Fix      |   9.7% vs  16.9% | p=0.2999
+  Hours to Merge (Median)    |   8.07 vs   5.37 | p=0.3092 | d=+0.10 (negligible)
+  Review Comments (Mean)     |   1.36 vs   1.32 | p=0.9025 | d=+0.01 (negligible)
+  Prod Lines Added (Median)  |  23.00 vs  36.00 | p=0.8204 | d=+0.02 (negligible)
+  Maintainability Delta      |  -1.01 vs  -0.85 | p=0.7652 | d=+0.03 (negligible)
+  Repo-level consistency (repos with >=2 PRs each, k=6): faster=2/6, fewer_comments=3/6, fewer_tests=1/6
+
+--- Copilot (n=25) vs SAME-REPO Humans (n=39) across 2 shared repos ---
+Top repos for Copilot: {'mlflow/mlflow': 18, 'Azure/azure-sdk-for-python': 7}
+  PR Includes Tests (Rate)   |  36.0% vs  61.5% | p=0.0723
+  30d SZZ Exact Bug-Fix      |   4.3% vs   5.4% | p=1.0000
+  Hours to Merge (Median)    |   4.04 vs  15.51 | p=0.1301 | d=-0.23 (small)
+  Review Comments (Mean)     |   5.80 vs   3.69 | p=0.9258 | d=+0.01 (negligible)
+  Prod Lines Added (Median)  |   9.00 vs  17.00 | p=0.2098 | d=-0.19 (small)
+  Maintainability Delta      |  -0.38 vs   0.31 | p=0.8302 | d=-0.03 (negligible)
+  Repo-level consistency (repos with >=2 PRs each, k=2): faster=1/2, fewer_comments=0/2, fewer_tests=1/2
